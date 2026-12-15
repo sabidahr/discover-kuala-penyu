@@ -38,8 +38,10 @@ export function Highlights() {
             const tile = tiles[index % tiles.length]
             return (
               <li key={item.name} className={cn('group', tile.layout)}>
-                <article className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-deep text-deep-foreground">
-                  <div className={cn('relative w-full', tile.image)}>
+                {/* All layers share one grid cell: the aspect sizer sets a minimum height, and the text layer can grow the card when copy runs long. */}
+                <article className="grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-deep text-deep-foreground">
+                  <div aria-hidden className={cn('[grid-area:1/1] w-full', tile.image)} />
+                  <div className="relative [grid-area:1/1]">
                     <Image
                       src={item.image.src}
                       alt={item.image.alt}
@@ -52,7 +54,7 @@ export function Highlights() {
                       className="absolute inset-0 bg-gradient-to-t from-deep via-deep/60 to-deep/0"
                     />
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 md:p-8">
+                  <div className="relative flex flex-col gap-3 self-end p-6 pt-24 [grid-area:1/1] md:p-8 md:pt-24">
                     <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
                       {item.category}
                     </p>
