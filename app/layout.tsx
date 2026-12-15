@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
+import { site } from '@/lib/site-content'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({
@@ -16,24 +17,14 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Kuala Penyu, Sabah | Quiet beaches, island days & village life',
-  description:
-    'Discover Kuala Penyu on the west coast of Sabah, Malaysia: peaceful beaches, Pulau Tiga island trips, Dusun Tatana culture, fresh seafood, mangrove river cruises and slow village life.',
+  title: site.seo.title,
+  description: site.seo.description,
   generator: 'v0.app',
-  keywords: [
-    'Kuala Penyu',
-    'Sabah',
-    'Malaysia',
-    'Pulau Tiga',
-    'Borneo beaches',
-    'Klias wetlands',
-    'Sabah travel',
-  ],
+  keywords: site.seo.keywords,
   openGraph: {
-    title: 'Kuala Penyu, Sabah',
-    description:
-      'A peaceful coastal escape on Borneo’s west coast — beaches, islands, seafood and village life.',
-    images: ['/images/hero.png'],
+    title: `${site.name}, ${site.region}`,
+    description: site.seo.shareDescription,
+    images: [site.seo.shareImage],
     type: 'website',
   },
   icons: {

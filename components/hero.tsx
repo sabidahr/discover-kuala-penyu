@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { ArrowDown } from 'lucide-react'
+import { hero } from '@/lib/site-content'
 
 export function Hero() {
   return (
@@ -9,8 +10,8 @@ export function Hero() {
       className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-deep text-deep-foreground"
     >
       <Image
-        src="/images/hero.png"
-        alt="An empty golden-sand beach at sunset in Kuala Penyu, with a wooden fishing boat resting on the shore and an island on the horizon"
+        src={hero.image.src}
+        alt={hero.image.alt}
         fill
         priority
         sizes="100vw"
@@ -23,7 +24,7 @@ export function Hero() {
           className="reveal text-sm font-medium tracking-[0.2em] text-accent uppercase"
           style={{ animationDelay: '200ms' }}
         >
-          West Coast · Sabah · Malaysian Borneo
+          {hero.eyebrow}
         </p>
 
         <h1
@@ -31,7 +32,7 @@ export function Hero() {
           className="reveal font-display text-6xl leading-[0.9] font-semibold tracking-tight text-balance sm:text-8xl lg:text-[10rem]"
           style={{ animationDelay: '350ms' }}
         >
-          Kuala Penyu
+          {hero.title}
         </h1>
 
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -39,9 +40,7 @@ export function Hero() {
             className="reveal max-w-md text-lg leading-relaxed text-pretty text-deep-foreground/90"
             style={{ animationDelay: '550ms' }}
           >
-            Named for the turtles that once nested on its shore, this quiet corner of Borneo
-            trades crowds for long beaches, island boat rides, grilled seafood and the
-            unhurried rhythm of village life.
+            {hero.description}
           </p>
 
           <div
@@ -49,17 +48,17 @@ export function Hero() {
             style={{ animationDelay: '700ms' }}
           >
             <a
-              href="#highlights"
+              href={hero.primaryCta.href}
               className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
             >
-              Explore the coast
+              {hero.primaryCta.label}
               <ArrowDown className="size-4" aria-hidden />
             </a>
             <a
-              href="#plan"
+              href={hero.secondaryCta.href}
               className="inline-flex items-center rounded-full border border-deep-foreground/40 px-6 py-3.5 text-sm font-semibold text-deep-foreground transition-colors hover:bg-deep-foreground/10"
             >
-              Plan your visit
+              {hero.secondaryCta.label}
             </a>
           </div>
         </div>

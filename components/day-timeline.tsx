@@ -1,37 +1,5 @@
 import Image from 'next/image'
-
-const moments = [
-  {
-    time: '06:30',
-    title: 'Sunrise at the jetty',
-    body: 'Watch fishing boats return with the night’s catch as the water turns pink and gold.',
-  },
-  {
-    time: '09:00',
-    title: 'Boat to Pulau Tiga',
-    body: 'Cross to the island park, climb to the mud volcano and swim off the sand spit.',
-  },
-  {
-    time: '13:00',
-    title: 'Seafood by the sea',
-    body: 'Lunch on whatever came in that morning, grilled simply and eaten with your toes in the sand.',
-  },
-  {
-    time: '15:30',
-    title: 'Village afternoon',
-    body: 'Meet Dusun Tatana families, see sago turned into flour and browse handwoven crafts.',
-  },
-  {
-    time: '17:30',
-    title: 'Into the wetlands',
-    body: 'Cruise the Klias river as proboscis monkeys settle into the treetops for the night.',
-  },
-  {
-    time: '19:30',
-    title: 'Fireflies',
-    body: 'After dark, the mangroves blink with thousands of tiny lights. Then, the quiet.',
-  },
-]
+import { dayTimeline } from '@/lib/site-content'
 
 export function DayTimeline() {
   return (
@@ -45,23 +13,22 @@ export function DayTimeline() {
           <div className="flex flex-col gap-8 md:sticky md:top-12">
             <div className="flex flex-col gap-4">
               <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-                Sunrise to fireflies
+                {dayTimeline.eyebrow}
               </p>
               <h2
                 id="day-title"
                 className="font-display text-4xl font-semibold tracking-tight text-balance md:text-6xl"
               >
-                A day in Kuala Penyu
+                {dayTimeline.title}
               </h2>
               <p className="max-w-md leading-relaxed text-deep-foreground/80">
-                One slow, full day that follows the light — from the fishing jetty at dawn to
-                the glowing mangroves after dark.
+                {dayTimeline.description}
               </p>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
               <Image
-                src="/images/village.png"
-                alt="Colourful fishing boats moored at a wooden village jetty at sunrise, with a fisherman mending nets"
+                src={dayTimeline.image.src}
+                alt={dayTimeline.image.alt}
                 fill
                 sizes="(min-width: 768px) 40vw, 100vw"
                 className="object-cover"
@@ -75,8 +42,11 @@ export function DayTimeline() {
             aria-hidden
             className="absolute top-3 bottom-3 left-[5px] w-px bg-gradient-to-b from-accent via-deep-foreground/30 to-accent"
           />
-          {moments.map((moment) => (
-            <li key={moment.time} className="relative flex gap-6 pb-12 pl-10 last:pb-0">
+          {dayTimeline.moments.map((moment) => (
+            <li
+              key={`${moment.time}-${moment.title}`}
+              className="relative flex gap-6 pb-12 pl-10 last:pb-0"
+            >
               <span
                 aria-hidden
                 className="absolute top-2 left-0 size-[11px] rounded-full bg-accent ring-4 ring-deep"
@@ -88,7 +58,9 @@ export function DayTimeline() {
                 <h3 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
                   {moment.title}
                 </h3>
-                <p className="max-w-md leading-relaxed text-deep-foreground/80">{moment.body}</p>
+                <p className="max-w-md leading-relaxed text-deep-foreground/80">
+                  {moment.description}
+                </p>
               </div>
             </li>
           ))}

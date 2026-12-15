@@ -3,13 +3,7 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-
-const links = [
-  { href: '#highlights', label: 'Highlights' },
-  { href: '#a-day-here', label: 'A day here' },
-  { href: '#gallery', label: 'Gallery' },
-  { href: '#plan', label: 'Plan your visit' },
-]
+import { navigation, site } from '@/lib/site-content'
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
@@ -21,13 +15,13 @@ export function SiteHeader() {
           href="#top"
           className="font-display text-lg font-semibold tracking-tight text-deep-foreground"
         >
-          Kuala Penyu
+          {site.name}
           <span className="sr-only">, home</span>
         </a>
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm text-deep-foreground/90">
-            {links.map((link) => (
+            {navigation.links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
@@ -41,10 +35,10 @@ export function SiteHeader() {
         </nav>
 
         <a
-          href="#plan"
+          href={navigation.cta.href}
           className="hidden rounded-full bg-deep-foreground px-5 py-2.5 text-sm font-medium text-deep transition-colors hover:bg-accent md:inline-flex"
         >
-          Start planning
+          {navigation.cta.label}
         </a>
 
         <button
@@ -68,7 +62,7 @@ export function SiteHeader() {
         )}
       >
         <ul className="flex flex-col p-2">
-          {links.map((link) => (
+          {navigation.links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}

@@ -4,59 +4,12 @@ import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { gallery } from '@/lib/site-content'
 
-type Photo = {
-  src: string
-  alt: string
-  caption: string
-  place: string
-  tile: string
-}
+const photos = gallery.photos
 
-const photos: Photo[] = [
-  {
-    src: '/images/gallery-sandbar.png',
-    alt: 'Aerial view of a thin white sand spit curving into turquoise sea beside a jungle-covered island',
-    caption: 'The sand spit at low tide',
-    place: 'Sand Spit Island, Pulau Tiga Park',
-    tile: 'col-span-2 row-span-2',
-  },
-  {
-    src: '/images/gallery-fireflies.png',
-    alt: 'Thousands of fireflies glowing on mangrove trees along a dark river at night',
-    caption: 'Fireflies after dark',
-    place: 'Klias wetlands',
-    tile: 'row-span-2',
-  },
-  {
-    src: '/images/gallery-jetty.png',
-    alt: 'Colourful wooden fishing boats moored at a village jetty at dawn',
-    caption: 'Boats home at first light',
-    place: 'Kuala Penyu jetty',
-    tile: '',
-  },
-  {
-    src: '/images/gallery-sago.png',
-    alt: 'Hands kneading grated sago pith in a wooden trough to extract starch',
-    caption: 'Sago, made by hand',
-    place: 'Dusun Tatana village',
-    tile: '',
-  },
-  {
-    src: '/images/gallery-kaamatan.png',
-    alt: 'Dusun dancers in black and gold costumes performing the sumazau at a harvest festival',
-    caption: 'Sumazau at Kaamatan',
-    place: 'Harvest festival, May',
-    tile: 'col-span-2',
-  },
-  {
-    src: '/images/village.png',
-    alt: 'Wooden stilt houses in a quiet coastal village surrounded by palms',
-    caption: 'Village life on stilts',
-    place: 'Kampung Kuala Penyu',
-    tile: 'col-span-2',
-  },
-]
+// Mosaic tile sizes applied by position, repeating if more photos are added.
+const tiles = ['col-span-2 row-span-2', 'row-span-2', '', '', 'col-span-2', 'col-span-2']
 
 export function Gallery() {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -86,17 +39,14 @@ export function Gallery() {
             id="gallery-title"
             className="font-display text-4xl font-semibold tracking-tight text-balance md:text-6xl"
           >
-            Postcards from the coast
+            {gallery.title}
           </h2>
-          <p className="max-w-sm leading-relaxed text-muted-foreground">
-            Tide flats, fishing boats, festival drums and fireflies. Tap any photo to see it
-            full size.
-          </p>
+          <p className="max-w-sm leading-relaxed text-muted-foreground">{gallery.description}</p>
         </div>
 
         <ul className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] md:grid-cols-4 md:gap-4">
           {photos.map((photo, index) => (
-            <li key={photo.src} className={cn('min-h-0', photo.tile)}>
+            <li key={photo.src} className={cn('min-h-0', tiles[index % tiles.length])}>
               <button
                 type="button"
                 onClick={() => open(index)}
@@ -117,7 +67,7 @@ export function Gallery() {
                   <span className="font-display text-base font-semibold leading-tight md:text-lg">
                     {photo.caption}
                   </span>
-                  <span className="text-xs text-deep-foreground/80">{photo.place}</span>
+                  <span className="text-xs text-deep-foreground/80">{photo.location}</span>
                 </span>
               </button>
             </li>
@@ -165,7 +115,7 @@ export function Gallery() {
             </div>
             <figcaption className="flex flex-col gap-1 text-center">
               <span className="font-display text-xl font-semibold">{current.caption}</span>
-              <span className="text-sm text-accent">{current.place}</span>
+              <span className="text-sm text-accent">{current.location}</span>
             </figcaption>
           </figure>
 
