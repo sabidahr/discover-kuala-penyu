@@ -32,6 +32,8 @@ export const site = {
       'Sabah',
       'Malaysia',
       'Pulau Tiga',
+      'Sawangan Beach',
+      'Pulau Tiga mud volcano',
       'Borneo beaches',
       'Klias wetlands',
       'Sabah travel',
@@ -94,11 +96,11 @@ export const highlights = {
       name: 'Beaches & islands',
       category: 'Sand and sea',
       description:
-        'Kilometres of uncrowded shoreline, and a short boat ride to Pulau Tiga Park: bubbling mud volcanoes, jungle trails and a sand spit that appears with the low tide.',
-      tags: ['Tempurung Beach', 'Pulau Tiga', 'Sand Spit Island', 'Snake Island'],
+        'Unwind at Sawangan Beach, a peaceful stretch of coast known for its scenery and sunsets. Then take a boat to Pulau Tiga, where visitors coat their skin in the naturally occurring volcanic mud, a favourite part of any trip to the island.',
+      tags: ['Sawangan Beach', 'Pulau Tiga', 'Volcanic mud', 'Snake Island'],
       image: {
         src: '/images/island.png',
-        alt: 'A jungle-covered island with a curving white sand spit and clear turquoise shallows',
+        alt: 'A smiling visitor covered in grey volcanic mud beside a bubbling mud pool in the Pulau Tiga rainforest',
       },
     },
     {
@@ -155,7 +157,8 @@ export const dayTimeline = {
     {
       time: '09:00',
       title: 'Boat to Pulau Tiga',
-      description: 'Cross to the island park, climb to the mud volcano and swim off the sand spit.',
+      description:
+        'Cross to the island park, cover yourself in its natural volcanic mud, then rinse off in the sea.',
     },
     {
       time: '13:00',
@@ -191,10 +194,10 @@ export const gallery = {
   description: 'Tide flats, fishing boats, festival drums and fireflies. Tap any photo to see it full size.',
   photos: [
     {
-      src: '/images/gallery-sandbar.png',
-      alt: 'Aerial view of a thin white sand spit curving into turquoise sea beside a jungle-covered island',
-      caption: 'The sand spit at low tide',
-      location: 'Sand Spit Island, Pulau Tiga Park',
+      src: '/images/gallery-sawangan.png',
+      alt: 'A quiet golden-sand beach lined with casuarina trees at sunset, with a family walking along the shore',
+      caption: 'Sunset at Sawangan',
+      location: 'Sawangan Beach, Kuala Penyu',
     },
     {
       src: '/images/gallery-fireflies.png',
